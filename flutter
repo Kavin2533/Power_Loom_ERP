@@ -1,0 +1,208 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const PowerLoomApp());
+}
+
+class PowerLoomApp extends StatelessWidget {
+  const PowerLoomApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Power Loom ERP',
+      theme: ThemeData(
+        primarySwatch: Colors.green,
+      ),
+      home: const DashboardScreen(),
+    );
+  }
+}
+
+class DashboardScreen extends StatelessWidget {
+  const DashboardScreen({super.key});
+
+  Widget buildCard(
+      String title, String value, IconData icon, Color color) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+
+          Icon(
+            icon,
+            size: 35,
+            color: Colors.white,
+          ),
+
+          const SizedBox(height: 15),
+
+          Text(
+            title,
+            style: const TextStyle(
+              color: Colors.white70,
+              fontSize: 16,
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          Text(
+            value,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildButton(
+      BuildContext context,
+      String text,
+      IconData icon,
+      Color color,
+      ) {
+
+    return ElevatedButton.icon(
+
+      style: ElevatedButton.styleFrom(
+        backgroundColor: color,
+        minimumSize: const Size(double.infinity, 60),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15),
+        ),
+      ),
+
+      onPressed: () {},
+
+      icon: Icon(icon),
+      label: Text(
+        text,
+        style: const TextStyle(fontSize: 18),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Scaffold(
+
+      backgroundColor: Colors.grey[100],
+
+      appBar: AppBar(
+        title: const Text("Power Loom ERP"),
+        centerTitle: true,
+      ),
+
+      body: Padding(
+
+        padding: const EdgeInsets.all(16),
+
+        child: SingleChildScrollView(
+
+          child: Column(
+
+            children: [
+
+              GridView.count(
+
+                shrinkWrap: true,
+
+                physics: const NeverScrollableScrollPhysics(),
+
+                crossAxisCount: 2,
+
+                crossAxisSpacing: 15,
+
+                mainAxisSpacing: 15,
+
+                childAspectRatio: 1.2,
+
+                children: [
+
+                  buildCard(
+                    "Yarn Stock",
+                    "450 Kg",
+                    Icons.inventory,
+                    Colors.green,
+                  ),
+
+                  buildCard(
+                    "Cloth Stock",
+                    "12,500 M",
+                    Icons.checkroom,
+                    Colors.orange,
+                  ),
+
+                  buildCard(
+                    "Finished Goods",
+                    "7,500 M",
+                    Icons.shopping_bag,
+                    Colors.blue,
+                  ),
+
+                  buildCard(
+                    "Waste",
+                    "250 M",
+                    Icons.delete,
+                    Colors.red,
+                  ),
+
+                ],
+
+              ),
+
+              const SizedBox(height: 30),
+
+              buildButton(
+                context,
+                "Stock Management",
+                Icons.inventory_2,
+                Colors.green,
+              ),
+
+              const SizedBox(height: 15),
+
+              buildButton(
+                context,
+                "Billing System",
+                Icons.receipt_long,
+                Colors.orange,
+              ),
+
+              const SizedBox(height: 15),
+
+              buildButton(
+                context,
+                "Salary Management",
+                Icons.currency_rupee,
+                Colors.blue,
+              ),
+
+              const SizedBox(height: 15),
+
+              buildButton(
+                context,
+                "Reports",
+                Icons.bar_chart,
+                Colors.purple,
+              ),
+
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
